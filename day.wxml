@@ -1,0 +1,22 @@
+<view style="padding:40rpx;color:#143e39">
+  <view style="font-size:42rpx;font-weight:600">哪天有位</view>
+  <view style="margin:12rpx 0 36rpx;color:#557465">营业日按北京时间计算</view>
+  <picker mode="date" value="{{day}}" start="2000-01-01" end="2099-12-31" bindchange="choose">
+    <view style="padding:24rpx;background:#edf5df;border-radius:16rpx">{{day}}　换一天 ▾</view>
+  </picker>
+  <view style="margin:32rpx 0" aria-live="polite">
+    <view wx:if="{{phase === 'pending'}}">正在查场次…</view>
+    <view wx:elif="{{phase === 'failed'}}">
+      <view style="margin-bottom:28rpx">{{advice}}</view>
+      <button size="mini" bindtap="retry">重新查询</button>
+    </view>
+    <view wx:elif="{{phase === 'empty'}}">这天没有场次，换一天看看。</view>
+    <block wx:elif="{{phase === 'ready'}}">
+      <view>共 {{rows.length}} 场，余 {{total}} 位</view>
+      <view wx:for="{{rows}}" wx:key="id" style="display:flex;justify-content:space-between;padding:26rpx 0;border-bottom:1px solid #d8e6df">
+        <text>{{item.clock}}</text>
+        <text>{{item.seats}}</text>
+      </view>
+    </block>
+  </view>
+</view>
